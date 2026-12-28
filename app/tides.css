@@ -1,0 +1,168 @@
+/* All decoration fits inside the existing margins and header. */
+:root {
+  --surf: #8cd9ff;
+}
+.light {
+  --surf: #336dc7;
+}
+.bridge-progress {
+  --crossed: 0%;
+  position: absolute;
+  pointer-events: none;
+  width: min(90%, 1460px);
+  left: 50%;
+  bottom: -4px;
+  transform: translateX(-50%);
+  height: 18px;
+  color: var(--purple);
+}
+.bridge-track {
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  opacity: 0.36;
+  mask:
+    url('/coast/lift.svg') center / 100px 18px no-repeat,
+    linear-gradient(black, black) left 11px / 100% 1.5px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 18px, black 18px 20px, transparent 20px 38px)
+      left 12px / 100% 4px no-repeat;
+}
+.bridge-crossed {
+  opacity: 1;
+  background: linear-gradient(90deg, var(--spot), var(--purple) 50%, var(--surf));
+  clip-path: inset(0 calc(100% - var(--crossed)) 0 0);
+}
+.bridge-beacon {
+  position: absolute;
+  left: var(--crossed);
+  top: 12px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--ink);
+  border: 1px solid var(--purple);
+  box-shadow: 0 0 8px 2px var(--spot);
+}
+.particle-wave {
+  pointer-events: none;
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(88px, min(13vw, 17svh), 180px);
+  transform: translateY(-50%);
+  overflow: clip;
+  z-index: 1;
+  mask-image: linear-gradient(transparent 25%, black 39%, black 58%, transparent 90%);
+}
+.particle-wave svg {
+  width: 100%;
+  height: 100%;
+}
+.wave-dots {
+  opacity: 0.65;
+}
+.wave-crest {
+  opacity: 0.74;
+}
+main > .block:not(#about) {
+  position: relative;
+}
+main > .block:not(#about)::before,
+#contact::after {
+  content: '';
+  position: absolute;
+  height: clamp(26px, 3.4vw, 50px);
+  top: 0;
+  left: 0;
+  width: 100%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--purple) 18%,
+    var(--surf) 52%,
+    var(--purple) 82%,
+    transparent
+  );
+  mask: url('/coast/tide.svg') center / 116% 100% no-repeat;
+  opacity: 0.53;
+}
+main > .block:nth-child(even)::before {
+  scale: -1 1;
+}
+@media (max-width: 730px) {
+  .bridge-progress {
+    bottom: -5px;
+    height: 18px;
+  }
+  .particle-wave {
+    height: 74px;
+  }
+  .particle-wave svg {
+    width: 155%;
+    margin-left: -32%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .particle-wave {
+      view-timeline-name: --landfall;
+    }
+    .wave-dots,
+    .wave-crest {
+      animation: join-current linear both;
+      animation-timeline: --landfall;
+      animation-range: cover 0% cover 60%;
+    }
+    .wave-crest {
+      animation-name: reveal-crest;
+    }
+    main > .block:not(#about)::before,
+    #contact::after {
+      animation: passing-tide linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+@keyframes join-current {
+  from {
+    transform: translate(var(--drift-x), var(--drift-y));
+    opacity: 0.98;
+  }
+  82% {
+    opacity: 0.82;
+  }
+  to {
+    transform: translate(0, 0);
+    opacity: 0.52;
+  }
+}
+@keyframes reveal-crest {
+  0%,
+  14% {
+    opacity: 0;
+    transform: translateY(-9px);
+  }
+  75% {
+    opacity: 0.95;
+  }
+  to {
+    opacity: 0.64;
+    transform: translateY(0);
+  }
+}
+@keyframes passing-tide {
+  0% {
+    mask-position: 0% center;
+    opacity: 0.22;
+  }
+  46% {
+    opacity: 0.64;
+  }
+  100% {
+    mask-position: 100% center;
+    opacity: 0.3;
+  }
+}
