@@ -1,0 +1,257 @@
+/* The whole scene belongs to About, including the transition from the hero. */
+#about {
+  border: 0;
+  padding-top: 0;
+  isolation: isolate;
+  position: relative;
+}
+.coastal-intro {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  padding-block: clamp(26px, 3.4vw, 54px);
+  overflow: clip;
+  background: radial-gradient(ellipse 47% 38% at 74% 0, #7736ed09, transparent);
+}
+.coastal-intro h2 {
+  font-size: clamp(42px, 4.65vw, 74px);
+  margin: 0 0 14px;
+}
+.coastal-place {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--copy);
+}
+.coastal-place svg {
+  color: var(--purple);
+}
+.coastal-scene,
+.coastal-particles {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  aspect-ratio: 1000/470;
+}
+.coastal-scene {
+  width: min(62vw, 1060px);
+  top: 50%;
+  right: 0;
+  transform: translateY(-49%);
+  mask-image:
+    linear-gradient(90deg, transparent 4%, #0001 12%, #000 34%),
+    linear-gradient(transparent 10%, #000 23%, #000 72%, transparent 89%);
+  mask-composite: intersect;
+}
+.coastal-scene > div {
+  position: absolute;
+  inset: 0;
+  background-size: 100% 100%;
+}
+.coastal-bay {
+  background-image: url('/coast/moonlight-1000.webp');
+  background-image: image-set(
+    url('/coast/moonlight-1000.webp') 1x,
+    url('/coast/moonlight-2000.webp') 2x
+  );
+}
+.light .coastal-bay {
+  background-image: url('/coast/sunrise-1000.webp');
+  background-image: image-set(
+    url('/coast/sunrise-1000.webp') 1x,
+    url('/coast/sunrise-2000.webp') 2x
+  );
+}
+.coastal-glints {
+  background-image: url('/coast/glints.svg');
+  opacity: 0.45;
+  filter: hue-rotate(214deg);
+}
+.light .coastal-glints {
+  filter: none;
+}
+.coastal-shore {
+  background-image: url('/coast/shore.svg');
+}
+.coastal-particles {
+  width: min(61vw, 960px);
+  left: 0;
+  top: 43%;
+  transform: translateY(-50%);
+  background: url('/coast/current.svg') center/contain no-repeat;
+  mask-image:
+    linear-gradient(90deg, #0008, #000b 78%, transparent),
+    linear-gradient(transparent, #000 18%, transparent 42%, transparent 67%, #000 81%, transparent);
+  mask-composite: intersect;
+}
+.light .coastal-particles {
+  filter: brightness(0.74);
+}
+#about .bio {
+  background:
+    radial-gradient(ellipse 56% 105% at 85% 94%, #6634e354, transparent),
+    linear-gradient(125deg, var(--panel) 52%, #18304270), var(--panel);
+}
+.light #about .bio {
+  background:
+    radial-gradient(ellipse at 85% 90%, #dccfff, transparent 44%),
+    linear-gradient(125deg, var(--panel) 52%, #e5f1f3);
+}
+@media (min-width: 1800px) {
+  .coastal-scene {
+    width: 1060px;
+    right: calc(50% - 850px);
+    mask-image:
+      linear-gradient(90deg, transparent 4%, #0001 12%, #000 34%, #000 88%, transparent),
+      linear-gradient(transparent 9%, #000 27%, #000 72%, transparent 93%);
+  }
+}
+@media (min-width: 731px) and (max-width: 1120px) {
+  .coastal-scene {
+    width: 70vw;
+    right: -6vw;
+    transform: translateY(-50%);
+  }
+  .coastal-intro h2 {
+    font-size: 5.05vw;
+  }
+  .coastal-particles {
+    top: 48%;
+  }
+}
+@media (max-width: 730px) {
+  .coastal-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 19px 0 0;
+  }
+  .coastal-intro h2 {
+    font-size: clamp(30px, 9.2vw, 53px);
+    margin-bottom: 15px;
+  }
+  .coastal-place {
+    font-size: 12px;
+  }
+  .coastal-scene {
+    position: relative;
+    order: 1;
+    width: 100%;
+    aspect-ratio: 2.5;
+    margin-top: -6px;
+    top: auto;
+    right: auto;
+    transform: none;
+    mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent);
+  }
+  .coastal-scene > div {
+    background-size: auto 118%;
+    background-position: 68% center;
+    background-repeat: no-repeat;
+  }
+  .coastal-particles {
+    width: 114%;
+    top: 0;
+    transform: none;
+    mask-image: linear-gradient(transparent, #0009 20%, transparent 49%, transparent 75%, #0006);
+  }
+}
+@media (max-width: 480px) {
+  .coastal-bay {
+    background-image: url('/coast/moonlight-1000.webp');
+  }
+  .light .coastal-bay {
+    background-image: url('/coast/sunrise-1000.webp');
+  }
+}
+@media (max-width: 370px) {
+  #about {
+    padding-bottom: 16px;
+  }
+  .coastal-intro {
+    padding-top: 14px;
+  }
+  .coastal-intro h2 {
+    margin-bottom: 8px;
+  }
+  #about .bio {
+    padding: 12px;
+  }
+  #about .bio p {
+    line-height: 1.42;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 731px) {
+  @supports (animation-timeline: view()) {
+    .coastal-intro {
+      view-timeline-name: --coast;
+    }
+    .coastal-bay,
+    .coastal-glints,
+    .coastal-shore,
+    .coastal-particles {
+      animation: coastal-reveal linear both;
+      animation-timeline: --coast;
+      animation-range: entry 0% cover 60%;
+    }
+    .coastal-glints {
+      animation-name: coastal-light;
+    }
+    .coastal-shore {
+      animation-name: coastal-near;
+    }
+    .coastal-particles {
+      animation-name: coastal-current;
+    }
+  }
+}
+@keyframes coastal-reveal {
+  from {
+    opacity: 0.26;
+    translate: 0 8px;
+  }
+  76%,
+  to {
+    opacity: 1;
+    translate: 0;
+  }
+}
+@keyframes coastal-near {
+  from {
+    opacity: 0;
+    translate: 0 15px;
+  }
+  80% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    translate: 0 -6px;
+  }
+}
+@keyframes coastal-light {
+  from {
+    opacity: 0.1;
+    translate: -5px 2px;
+  }
+  70% {
+    opacity: 0.72;
+  }
+  to {
+    opacity: 0.35;
+    translate: 6px -2px;
+  }
+}
+@keyframes coastal-current {
+  from {
+    opacity: 1;
+    translate: -16px -7px;
+  }
+  to {
+    opacity: 0.54;
+    translate: 0;
+  }
+}

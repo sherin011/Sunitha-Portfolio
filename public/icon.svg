@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -13 60 60">
+  <title>SP</title>
+  <g transform="translate(7 0) skewX(-12)">
+  <path fill="#9153ff" d="M26 2H6L1 7V16L5 20H18V25H4L0 32H20L25 27V17L21 13H8V9H22Z" />
+  <path fill="#b58aff" fill-rule="evenodd" d="M28 2H47L52 7V18L47 23H35V32H28ZM35 9V16H44L45 15V10L44 9Z" />
+</g>
+</svg>

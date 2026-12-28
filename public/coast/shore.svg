@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" fill="#10142b">
+  <!-- Little terns in the distance -->
+  <path d="M390 146q8 -3 13 2q3 -8 13 -7q-10 2 -12 11q-7 -7 -14 -6M428 158q6 -2 9 1q4 -5 9 -4q-6 2 -9 7q-3 -4 -9 -4M360 170q5 -2 9 2q3 -4 8 -3q-5 1 -8 6q-4 -4 -9 -5" opacity=".9"/>
+  <g transform="translate(618 341) rotate(-2)">
+    <!-- Fishing launch, wheelhouse, mast and lines -->
+    <path d="M-63 -13Q-2 -2 48 -10L45 -2L36 2H-41Q-54 -1 -63 -13"/>
+    <path d="M-60 -12Q-8 -3 48 -10" stroke="#ecad97" stroke-width="1.2" fill="none"/>
+    <path d="M-45 -9V-15H-37V-8M-22 -8V-17H15V-10H22V-12H29V-7M-18 -16V-28H11V-16" />
+    <path d="M-20 -28H14M-3 -28V-62M-10 -51H7M27 -8V-35" stroke="#10142b" stroke-width="1.7" fill="none"/>
+    <path d="M-59 -12L-3 -58L43 -10M-27 -9L-3 -55L19 -10M44 -9L27 -35L11 -28M-49 -11L-48 -21L-42 -11" fill="none" stroke="#191630" stroke-width=".85"/>
+    <path fill="#c57876" d="M-3 -61l-14 3 14 3Z"/>
+    <path fill="#ffd5aa" d="M-15 -25h4v5h-4ZM-9 -25h4v5h-4ZM-3 -25h4v5h-4Z"/>
+    <path d="M-17 -27h-5v-2h36l-4 2" fill="#dfa490"/>
+    <path opacity=".62" d="M-68 3h129l-28 3h-77ZM-37 8h91l-20 2h-68ZM-53 13h77l-23 2h-30ZM-23 19h42l-13 2h-13ZM-15 25h23l-9 2Z"/>
+    <path fill="#fbcda9" d="M-89 -1h41l-11 1ZM33 12h19l-6 1ZM-73 19h36l-11 1Z"/>
+  </g>
+  <path d="M737 404l44 -17 41 6 38 -13 10 -14 48 -19 17 2 20 -21 45 -17V470H612Z" fill="#222342"/>
+  <path d="M621 443l73 -32 43 -3 29 -21 57 7 31 -19 12 -15 36 -8 19 6 35 -29 44 -17V470H621Z" fill="#11132b"/>
+  <path d="M688 416l44 -4 34 -21 46 3 -41 3 -16 12ZM820 396l43 -34 39 -10 -30 13 -13 15ZM933 352l23 -23 44 -17 -30 14 -12 13Z" fill="#635179"/>
+  <path d="M663 436l115 -33 25 8 61 -22 16 -16 37 -2 14 -13 69 -16V470H663Z" fill="#090d1e"/>
+  <path d="M837 409l36 -16 5 -13 38 -8 -24 10 -13 14ZM943 367l43 -19 -11 10Z" fill="#303156"/>
+  <path d="M649 403l33 -7 32 4ZM788 377l6 -5 13 1 11 6ZM560 413l29 -7 19 6Z"/>
+</svg>

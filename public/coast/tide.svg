@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 48" preserveAspectRatio="none">
+ <g fill="none" stroke="white" stroke-linecap="round">
+  <path d="M-40 27Q88 9 226 24T482 25T713 23T980 24T1250 21" stroke-width="1.6"/>
+  <path d="M-40 27Q99 1 228 23T487 22T746 27T982 20T1250 24" opacity=".45"/>
+  <path d="M-40 25Q149 50 265 24T520 25T768 26T996 26T1250 20" opacity=".68"/>
+  <path d="M-40 28Q148 54 265 26T520 27T768 22T996 30T1250 20" stroke-width="1.9" stroke-dasharray=".1 6" opacity=".65"/>
+ </g>
+</svg>
